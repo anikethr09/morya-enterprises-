@@ -1,137 +1,241 @@
+
 <!DOCTYPE html>
 <html lang="mr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Morya Enterprises Satara - Dairy Products Wholesale and Supply">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Morya Enterprises | Satara</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f7f5ed;color:#20352a;line-height:1.7}
-header{background:#123d2c;color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:21px;font-weight:bold}
-.logo small{display:block;color:#d8bd79;font-size:11px;letter-spacing:2px}
-nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
-.hero{background:linear-gradient(120deg,#103525,#246344);color:white;padding:90px 7%;text-align:center}
-.hero .tag{color:#e4c77f;letter-spacing:2px;font-weight:bold}
-.hero h1{font-size:clamp(35px,6vw,58px);line-height:1.3;margin:18px 0}
-.hero p{max-width:680px;margin:0 auto 25px;color:#e6eee8;font-size:18px}
-.btn{display:inline-block;padding:13px 25px;border-radius:30px;text-decoration:none;font-weight:bold;margin:6px}
-.gold{background:#d6b66e;color:#173525}
-.outline{border:1px solid white;color:white}
-section{padding:65px 7%}
-.heading{text-align:center;margin-bottom:35px}
-.heading small{color:#a17d32;font-weight:bold;letter-spacing:2px}
-.heading h2{font-size:32px;color:#17432f;margin:8px}
-.heading p{color:#66746b}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
-.about-box{background:#e9e5d7;padding:35px;border-radius:18px}
-.about-box h2{font-size:35px;color:#17432f}
-.about p{color:#59685e}
-.products{background:white}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{padding:25px;border:1px solid #e8e7df;border-radius:16px;background:#fff}
-.card .icon{font-size:32px}
-.card h3{color:#17432f;margin:8px 0}
-.card p{color:#66746b;font-size:14px}
-.audience{background:#edf0e8;text-align:center}
-.tags{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.tags span{background:white;padding:10px 18px;border-radius:25px;color:#17432f;font-weight:bold}
-.contact{background:#123d2c;color:white;text-align:center}
-.contact h2{font-size:34px;margin-bottom:12px}
-.contact p{color:#e1e9e2;margin-bottom:20px}
-footer{background:#0b291d;color:#ddd;text-align:center;padding:25px}
-footer strong{color:#e1c27b}
-@media(max-width:650px){
-header{justify-content:center;text-align:center}
-nav{width:100%}nav a{margin:0 5px;font-size:12px}
-.hero{padding:65px 6%}
-.about{grid-template-columns:1fr}
-section{padding:48px 6%}
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7f3;color:#20352a}
+header{background:#123d2c;color:white;padding:20px}
+header h2{margin:0;font-size:23px}
+header p{margin:5px 0 0;color:#d8e8dc;font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:white;position:sticky;top:0;z-index:5}
+nav button,.btn{border:0;border-radius:9px;padding:11px 14px;background:#17613e;color:white;font-weight:bold;cursor:pointer}
+nav button{white-space:nowrap}
+nav button.active{background:#d6a83b;color:#172e20}
+main{max-width:1000px;margin:auto;padding:16px}
+section{display:none}
+section.active{display:block}
+.hero{background:linear-gradient(130deg,#123d2c,#28734c);color:white;padding:28px 20px;border-radius:16px;margin-bottom:18px}
+.hero h1{font-size:27px;margin:8px 0}
+.hero p{line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:white;padding:16px;border-radius:13px;border:1px solid #e1e9df;margin-bottom:12px}
+.card h3{margin:0 0 9px;color:#17432f}
+.price{font-size:20px;font-weight:bold;color:#17613e}
+small{color:#68766c}
+input,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd7ce;border-radius:8px;font-size:15px;background:white}
+label{font-size:13px;font-weight:bold}
+button{cursor:pointer}
+.btn.gold{background:#d6a83b;color:#183323}
+.btn.red{background:#a93636}
+.btn.light{background:#e8f0e9;color:#17432f}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+table{width:100%;border-collapse:collapse;background:white;font-size:13px}
+th,td{padding:10px 7px;text-align:left;border-bottom:1px solid #e5ebe5}
+th{background:#eaf1e9}
+.tablewrap{overflow-x:auto;border-radius:10px}
+.notice{background:#fff4d9;padding:12px;border-radius:9px;font-size:13px;line-height:1.5}
+footer{text-align:center;background:#123d2c;color:white;padding:20px;margin-top:25px}
+.total{font-size:22px;font-weight:bold;color:#17613e}
+.hidden{display:none}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">मोरया एंटरप्रायझेस<small>SATARA • MAHARASHTRA</small></div>
-<nav>
-<a href="#about">आमच्याबद्दल</a>
-<a href="#products">उत्पादने</a>
-<a href="#customers">ग्राहक</a>
-<a href="#contact">संपर्क</a>
-</nav>
+<h2>मोरया एंटरप्रायझेस</h2>
+<p>MORYA ENTERPRISES • SATARA</p>
+<p>गुणवत्ता आमची, विश्वास तुमचा!</p>
 </header>
 
+<nav>
+<button class="active" onclick="showTab('home',this)">Home</button>
+<button onclick="showTab('products',this)">Products & Rates</button>
+<button onclick="showTab('cart',this)">My Order</button>
+<button onclick="showTab('admin',this)">Admin</button>
+</nav>
+
+<main>
+<section id="home" class="active">
 <div class="hero">
-<div class="tag">YOUR TRUSTED DAIRY SUPPLY PARTNER</div>
-<h1>गुणवत्ता आमची,<br>विश्वास तुमचा!</h1>
-<p>सातारा आणि परिसरातील किराणा दुकाने, हॉटेल्स, रेस्टॉरंट्स आणि कॅफेसाठी डेअरी उत्पादनांचा विश्वासार्ह होलसेल सप्लाय.</p>
-<a class="btn gold" href="https://wa.me/918788692338">WhatsApp वर ऑर्डर करा</a>
-<a class="btn outline" href="tel:+918788692338">आत्ताच कॉल करा</a>
+<small style="color:#e5d59b">YOUR TRUSTED DAIRY SUPPLY PARTNER</small>
+<h1>साताऱ्यातील तुमचा विश्वासाचा Supply Partner!</h1>
+<p>दूध, दही, ताक, पनीर, लस्सी, श्रीखंड आणि इतर Dairy Products साठी संपर्क करा.</p>
+<button class="btn gold" onclick="showTab('products')">Products पाहा</button>
+<button class="btn light" onclick="orderWhatsApp()">WhatsApp Order</button>
 </div>
-
-<section id="about">
-<div class="about">
-<div class="about-box">
-<h2>मोरया एंटरप्रायझेस</h2>
-<p>सातारा, महाराष्ट्र</p>
-<p>शहरापासून ते गावापर्यंतच्या दुकानदारांसाठी दर्जेदार डेअरी उत्पादनांचा विश्वासार्ह पुरवठा.</p>
-</div>
-<div>
-<h2>तुमच्या व्यवसायाचा विश्वासू साथीदार!</h2>
-<p>आमचे उद्दिष्ट म्हणजे व्यावसायिक ग्राहकांना गुणवत्तापूर्ण उत्पादने आणि विश्वासार्ह सप्लाय सेवा उपलब्ध करून देणे. तुमच्या व्यवसायाच्या गरजेनुसार उत्पादनांची माहिती आणि दरांसाठी आमच्याशी संपर्क साधा.</p>
-</div>
+<div class="grid">
+<div class="card"><h3>Wholesale Rates</h3><p>व्यवसायासाठी घाऊक दर.</p></div>
+<div class="card"><h3>WhatsApp Orders</h3><p>सोप्या पद्धतीने ऑर्डर करा.</p></div>
+<div class="card"><h3>Quality Supply</h3><p>दुकाने, हॉटेल्स आणि कॅफेसाठी.</p></div>
 </div>
 </section>
 
-<section class="products" id="products">
-<div class="heading">
-<small>OUR PRODUCTS</small>
-<h2>आमची उत्पादन श्रेणी</h2>
-<p>तुमच्या व्यवसायासाठी विविध डेअरी आणि खाद्यपदार्थ.</p>
-</div>
-<div class="cards">
-<div class="card"><div class="icon">🥛</div><h3>दूध आणि दही</h3><p>दूध, दही आणि दैनंदिन डेअरी उत्पादने.</p></div>
-<div class="card"><div class="icon">🥤</div><h3>ताक आणि लस्सी</h3><p>प्लेन लस्सी, मँगो लस्सी आणि ताक.</p></div>
-<div class="card"><div class="icon">🧀</div><h3>पनीर आणि तूप</h3><p>गाईचे व म्हशीचे तूप आणि पनीर.</p></div>
-<div class="card"><div class="icon">🍨</div><h3>श्रीखंड आणि आम्रखंड</h3><p>गोड पदार्थांची आकर्षक श्रेणी.</p></div>
-<div class="card"><div class="icon">🍮</div><h3>बासुंदी आणि खवा</h3><p>मिठाई व खाद्यव्यवसायांसाठी उत्पादने.</p></div>
-<div class="card"><div class="icon">🎁</div><h3>मिठाई आणि फरसाण</h3><p>पेढे, कलाकंद, गुलाबजाम आणि इतर उपलब्ध पदार्थ.</p></div>
+<section id="products">
+<h2>Products & Wholesale Rates</h2>
+<p>उपलब्ध उत्पादनांची यादी आणि दर.</p>
+<div id="productList" class="grid"></div>
+</section>
+
+<section id="cart">
+<h2>तुमची Order</h2>
+<div id="cartList"></div>
+<div class="card">
+<p class="total" id="cartTotal">एकूण: ₹0</p>
+<label>तुमचे नाव</label><input id="buyerName" placeholder="ग्राहकाचे नाव">
+<label>दुकान / व्यवसायाचे नाव</label><input id="buyerShop" placeholder="दुकानाचे नाव">
+<label>Delivery Address</label><input id="buyerAddress" placeholder="पत्ता">
+<button class="btn" onclick="orderWhatsApp()">WhatsApp वर Order पाठवा</button>
 </div>
 </section>
 
-<section class="audience" id="customers">
-<div class="heading">
-<small>WHO WE SERVE</small>
-<h2>आमचे व्यावसायिक ग्राहक</h2>
-<p>सातारा शहर आणि आसपासच्या भागातील व्यवसायांसाठी.</p>
+<section id="admin">
+<h2>Admin Dashboard</h2>
+<div class="notice">Demo Mode: ही माहिती सध्या या ब्राउजरमध्येच सेव्ह होते. सार्वजनिक वेबसाइटवर सुरक्षित Admin Login आणि Database जोडणे आवश्यक आहे.</div>
+<div class="grid" style="margin-top:15px">
+<div class="card"><small>Products</small><h2 id="countProducts">0</h2></div>
+<div class="card"><small>एकूण Stock</small><h2 id="countStock">0</h2></div>
+<div class="card"><small>Credit Ledger</small><h2 id="countCredit">₹0</h2></div>
+<div class="card"><small>Sales Entries</small><h2 id="countSales">0</h2></div>
 </div>
-<div class="tags">
-<span>किराणा दुकाने</span>
-<span>डेअरी स्टोअर्स</span>
-<span>हॉटेल्स</span>
-<span>रेस्टॉरंट्स</span>
-<span>कॅफे</span>
-<span>मिठाई दुकाने</span>
-<span>फूड बिझनेस</span>
-</div>
-</section>
 
-<section class="contact" id="contact">
-<h2>तुमच्या व्यवसायासाठी ऑर्डर सुरू करा!</h2>
-<p>उत्पादनांची उपलब्धता आणि घाऊक दर जाणून घेण्यासाठी आजच संपर्क साधा.</p>
-<a class="btn gold" href="https://wa.me/918788692338">WhatsApp: 8788692338</a>
-<a class="btn outline" href="tel:+918788692338">Call Now</a>
-<p style="margin-top:20px">📍 सातारा, महाराष्ट्र</p>
+<div class="card">
+<h3>Product / Rate / Stock Update</h3>
+<label>Product Name</label><input id="pName" placeholder="उदा. दही 200gm">
+<div class="row">
+<div><label>Rate (₹)</label><input id="pPrice" type="number" placeholder="दर"></div>
+<div><label>Stock Quantity</label><input id="pStock" type="number" placeholder="Stock"></div>
+</div>
+<button class="btn" onclick="addProduct()">Product Add करा</button>
+</div>
+
+<div class="card">
+<h3>Customer Credit Ledger</h3>
+<label>Customer Name</label><input id="cName" placeholder="ग्राहकाचे नाव">
+<label>Credit Amount (₹)</label><input id="cAmount" type="number" placeholder="उधारी रक्कम">
+<button class="btn" onclick="addCredit()">उधारी नोंदवा</button>
+<div id="creditList"></div>
+</div>
+
+<div class="card">
+<h3>Sales Report</h3>
+<label>Sales Amount (₹)</label><input id="sAmount" type="number" placeholder="विक्री रक्कम">
+<button class="btn" onclick="addSale()">विक्री नोंदवा</button>
+<p class="total" id="salesTotal">एकूण विक्री: ₹0</p>
+<div id="salesList"></div>
+</div>
+
+<div class="card">
+<h3>Offers & Coupons</h3>
+<label>Offer Details</label><input id="offerText" placeholder="उदा. विशेष घाऊक ऑफर">
+<button class="btn" onclick="saveOffer()">Offer सेव्ह करा</button>
+<p id="offerDisplay"></p>
+</div>
 </section>
+</main>
 
 <footer>
-<strong>मोरया एंटरप्रायझेस | सातारा</strong>
+<strong>MORYA ENTERPRISES SATARA</strong>
 <p>गुणवत्ता आमची, विश्वास तुमचा!</p>
-<p>© 2026 Morya Enterprises. All Rights Reserved.</p>
+<p>संपर्क: 8788692338</p>
 </footer>
 
+<script>
+const KEY="morya_app_v1";
+let data=JSON.parse(localStorage.getItem(KEY)||"null")||{
+products:[
+{name:"दही 70gm Cup",price:256,stock:0},
+{name:"दही 200gm Pouch",price:80,stock:0},
+{name:"ताक Plain",price:38,stock:0},
+{name:"लस्सी Plain Pouch",price:15,stock:0},
+{name:"लस्सी Plain Cup",price:22,stock:0},
+{name:"Mango Lassi Cup",price:22,stock:0},
+{name:"श्रीखंड 250gm",price:220,stock:0},
+{name:"आम्रखंड 250gm",price:220,stock:0},
+{name:"बासुंदी 250gm",price:220,stock:0},
+{name:"गाईचे तूप",price:720,stock:0},
+{name:"म्हशीचे तूप",price:710,stock:0}
+],cart:[],credits:[],sales:[],offer:""
+};
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function showTab(id,btn){
+document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(btn)btn.classList.add("active");
+render();
+window.scrollTo(0,0);
+}
+function render(){
+document.getElementById("productList").innerHTML=data.products.map((p,i)=>`
+<div class="card"><h3>${p.name}</h3>
+<p class="price">₹${p.price}</p><small>Stock: ${p.stock}</small>
+<button class="btn" style="width:100%;margin-top:12px" onclick="addCart(${i})">Add to Order</button></div>`).join("");
+document.getElementById("cartList").innerHTML=data.cart.length?data.cart.map((c,i)=>`
+<div class="card row"><div>${c.name}<br><small>₹${c.price} × ${c.qty}</small></div>
+<button class="btn light" onclick="changeQty(${i},-1)">−</button>
+<strong>${c.qty}</strong>
+<button class="btn light" onclick="changeQty(${i},1)">+</button>
+<button class="btn red" onclick="removeCart(${i})">×</button></div>`).join(""):"तुमची Order रिकामी आहे.";
+document.getElementById("cartTotal").textContent="एकूण: ₹"+cartTotal();
+document.getElementById("countProducts").textContent=data.products.length;
+document.getElementById("countStock").textContent=data.products.reduce((a,p)=>a+Number(p.stock),0);
+document.getElementById("countCredit").textContent="₹"+data.credits.reduce((a,c)=>a+c.amount,0);
+document.getElementById("countSales").textContent=data.sales.length;
+document.getElementById("creditList").innerHTML=data.credits.map(c=>`<p>${c.name}: ₹${c.amount}</p>`).join("");
+document.getElementById("salesList").innerHTML=data.sales.map(s=>`<p>₹${s.amount} — ${s.date}</p>`).join("");
+document.getElementById("salesTotal").textContent="एकूण विक्री: ₹"+data.sales.reduce((a,s)=>a+s.amount,0);
+document.getElementById("offerDisplay").textContent=data.offer||"सध्या कोणतीही Offer नाही.";
+}
+function addCart(i){
+let p=data.products[i],item=data.cart.find(c=>c.name===p.name);
+if(item)item.qty++;else data.cart.push({name:p.name,price:Number(p.price),qty:1});
+save();showTab("cart");
+}
+function changeQty(i,n){data.cart[i].qty+=n;if(data.cart[i].qty<=0)data.cart.splice(i,1);save()}
+function removeCart(i){data.cart.splice(i,1);save()}
+function cartTotal(){return data.cart.reduce((a,c)=>a+c.price*c.qty,0)}
+function orderWhatsApp(){
+if(!data.cart.length){alert("कृपया आधी Products निवडा.");return}
+let msg="नमस्कार Morya Enterprises! मला खालील Order द्यायची आहे.\n";
+msg+="नाव: "+document.getElementById("buyerName").value+"\n";
+msg+="दुकान: "+document.getElementById("buyerShop").value+"\n";
+msg+="पत्ता: "+document.getElementById("buyerAddress").value+"\n\n";
+data.cart.forEach(c=>msg+=c.name+" × "+c.qty+" = ₹"+(c.price*c.qty)+"\n");
+msg+="\nएकूण: ₹"+cartTotal();
+window.open("https://wa.me/918788692338?text="+encodeURIComponent(msg),"_blank");
+}
+function addProduct(){
+let name=document.getElementById("pName").value.trim();
+let price=Number(document.getElementById("pPrice").value);
+let stock=Number(document.getElementById("pStock").value);
+if(!name||price<=0||stock<0){alert("योग्य माहिती भरा.");return}
+data.products.push({name,price,stock});save();
+document.getElementById("pName").value="";
+document.getElementById("pPrice").value="";
+document.getElementById("pStock").value="";
+}
+function addCredit(){
+let name=document.getElementById("cName").value.trim();
+let amount=Number(document.getElementById("cAmount").value);
+if(!name||amount<=0){alert("योग्य माहिती भरा.");return}
+data.credits.push({name,amount});save();
+document.getElementById("cName").value="";
+document.getElementById("cAmount").value="";
+}
+function addSale(){
+let amount=Number(document.getElementById("sAmount").value);
+if(amount<=0){alert("योग्य रक्कम भरा.");return}
+data.sales.push({amount,date:new Date().toLocaleDateString("en-IN")});save();
+document.getElementById("sAmount").value="";
+}
+function saveOffer(){
+data.offer=document.getElementById("offerText").value.trim();save();
+}
+render();
+</script>
 </body>
 </html>
